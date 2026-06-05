@@ -1,0 +1,143 @@
+.profile-page {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.profile-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.profile-header-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar-large {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info { flex: 1; }
+
+.profile-info h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 0.2rem;
+}
+
+.profile-email { font-size: 0.9rem; color: #6b7280; }
+
+.profile-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-stat-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+}
+
+.profile-stat-label {
+  font-size: 0.72rem;
+  color: #9ca3af;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+
+.profile-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.no-reviews-text {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.profile-review-row {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-review-left { flex: 1; min-width: 0; }
+
+.profile-review-apt {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.profile-review-preview {
+  font-size: 0.85rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 0.35rem;
+  overflow: hidden;
+}
+
+.profile-review-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.btn-view {
+  background: transparent;
+  border: 1.5px solid #d1d5db;
+  color: #374151;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-view:hover { background: #f3f4f6; }
+
+/* Stars on profile */
+.stars { display: inline-flex; gap: 1px; }
+.star-filled { color: #f59e0b; font-size: 0.9rem; }
+.star-empty  { color: #d1d5db; font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .profile-header-card { flex-wrap: wrap; }
+  .profile-review-row { flex-direction: column; }
+  .profile-review-actions { flex-direction: row; }
+}

@@ -3,123 +3,6 @@
   background: #f8fafc;
 }
 
-/* Navbar */
-.navbar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 1.5rem;
-  height: 56px;
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-logo {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #2563eb;
-  white-space: nowrap;
-}
-
-.nav-search {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  background: #f3f4f6;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 0 0.75rem;
-  gap: 0.5rem;
-  max-width: 480px;
-}
-
-.nav-search input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 0.5rem 0;
-  font-size: 0.9rem;
-  outline: none;
-  font-family: inherit;
-  color: #111827;
-}
-
-.nav-search input::placeholder {
-  color: #9ca3af;
-}
-
-.search-icon {
-  color: #9ca3af;
-  font-size: 1rem;
-}
-
-.nav-user {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-left: auto;
-}
-
-.user-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #2563eb;
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.user-name {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #374151;
-}
-
-.btn-signout {
-  background: transparent;
-  border: 1.5px solid #d1d5db;
-  color: #374151;
-  border-radius: 6px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.85rem;
-  transition: background 0.2s;
-}
-
-.btn-signout:hover {
-  background: #f3f4f6;
-}
-
-/* Mobile menu toggle (hidden by default on desktop) */
-.nav-menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 1.4rem;
-  color: #374151;
-  margin-left: auto;
-}
-
-.nav-mobile-menu {
-  position: absolute;
-  top: 56px;
-  right: 0;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 0 0 8px 8px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  min-width: 180px;
-}
 
 /* Main content */
 .dashboard-main {
@@ -187,6 +70,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.25rem;
+}
+
+/* Clickable card link */
+.apt-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 
 /* Apartment Card */

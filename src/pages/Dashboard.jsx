@@ -1,57 +1,45 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { apartments } from '../data/mockData'
+import StarRating from '../components/StarRating'
 import '../styles/Dashboard.css'
-
-function StarRating({ rating }) {
-  return (
-    <div className="star-rating">
-      {[1, 2, 3, 4, 5].map(star => (
-        <span
-          key={star}
-          className={star <= Math.round(rating) ? 'star filled' : 'star'}
-        >
-          &#9733;
-        </span>
-      ))}
-    </div>
-  )
-}
 
 function ApartmentCard({ apt }) {
   return (
-    <div className="apt-card">
-      <div className="apt-card-image">
-        <img src={apt.image} alt={apt.name} />
-        <div className="apt-rating-badge">
-          <span className="badge-star">&#9733;</span>
-          {apt.rating.toFixed(1)}
+    <Link to={`/apartment/${apt.id}`} className="apt-card-link">
+      <div className="apt-card">
+        <div className="apt-card-image">
+          <img src={apt.image} alt={apt.name} />
+          <div className="apt-rating-badge">
+            <span className="badge-star">★</span>
+            {apt.rating.toFixed(1)}
+          </div>
+        </div>
+        <div className="apt-card-body">
+          <h3 className="apt-name">{apt.name}</h3>
+          <p className="apt-address">
+            <span className="pin">&#128205;</span>
+            {apt.address} &middot; {apt.neighbourhood}
+          </p>
+          {apt.tags.length > 0 ? (
+            <div className="apt-tags">
+              {apt.tags.map(tag => (
+                <span key={tag} className="apt-tag">{tag}</span>
+              ))}
+            </div>
+          ) : (
+            <div className="apt-tags">
+              <span className="apt-tag no-summary">No AI summary yet</span>
+            </div>
+          )}
+          <div className="apt-footer">
+            <span className="apt-reviews">{apt.reviewCount} {apt.reviewCount === 1 ? 'review' : 'reviews'}</span>
+            <StarRating rating={apt.rating} />
+          </div>
         </div>
       </div>
-      <div className="apt-card-body">
-        <h3 className="apt-name">{apt.name}</h3>
-        <p className="apt-address">
-          <span className="pin">&#128205;</span>
-          {apt.address} &middot; {apt.neighbourhood}
-        </p>
-        {apt.tags.length > 0 ? (
-          <div className="apt-tags">
-            {apt.tags.map(tag => (
-              <span key={tag} className="apt-tag">{tag}</span>
-            ))}
-          </div>
-        ) : (
-          <div className="apt-tags">
-            <span className="apt-tag no-summary">No AI summary yet</span>
-          </div>
-        )}
-        <div className="apt-footer">
-          <span className="apt-reviews">{apt.reviewCount} {apt.reviewCount === 1 ? 'review' : 'reviews'}</span>
-          <StarRating rating={apt.rating} />
-        </div>
-      </div>
-    </div>
+    </Link>
   )
 }
 
@@ -61,7 +49,6 @@ function Dashboard() {
   const [search, setSearch] = useState('')
   const [neighbourhood, setNeighbourhood] = useState('All Neighbourhoods')
   const [sortBy, setSortBy] = useState('Highest Rated')
-  const [menuOpen, setMenuOpen] = useState(false)
 
   const neighbourhoods = ['All Neighbourhoods', ...new Set(apartments.map(a => a.neighbourhood))]
 
@@ -106,18 +93,16 @@ function Dashboard() {
         </div>
 
         <div className="nav-user">
-          <div className="user-avatar">{initials}</div>
+          <div
+            className="user-avatar clickable"
+            onClick={() => navigate('/profile')}
+            title="View profile"
+          >
+            {initials}
+          </div>
           <span className="user-name">{user?.name}</span>
           <button className="btn-signout" onClick={handleLogout}>Sign out</button>
         </div>
-
-        <button className="nav-menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>&#9776;</button>
-        {menuOpen && (
-          <div className="nav-mobile-menu">
-            <span>{user?.name}</span>
-            <button onClick={handleLogout}>Sign out</button>
-          </div>
-        )}
       </nav>
 
       <main className="dashboard-main">
@@ -133,19 +118,10 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-controls">
-          <select
-            value={neighbourhood}
-            onChange={e => setNeighbourhood(e.target.value)}
-          >
-            {neighbourhoods.map(n => (
-              <option key={n}>{n}</option>
-            ))}
+          <select value={neighbourhood} onChange={e => setNeighbourhood(e.target.value)}>
+            {neighbourhoods.map(n => <option key={n}>{n}</option>)}
           </select>
-
-          <select
-            value={sortBy}
-            onChange={e => setSortBy(e.target.value)}
-          >
+          <select value={sortBy} onChange={e => setSortBy(e.target.value)}>
             <option>Highest Rated</option>
             <option>Lowest Rated</option>
             <option>Most Reviews</option>
@@ -156,9 +132,7 @@ function Dashboard() {
           <div className="no-results">No apartments match your search.</div>
         ) : (
           <div className="apt-grid">
-            {filtered.map(apt => (
-              <ApartmentCard key={apt.id} apt={apt} />
-            ))}
+            {filtered.map(apt => <ApartmentCard key={apt.id} apt={apt} />)}
           </div>
         )}
       </main>

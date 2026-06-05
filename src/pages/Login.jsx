@@ -4,6 +4,13 @@ import { useAuth } from '../context/AuthContext'
 import { demoUser } from '../data/mockData'
 import '../styles/Auth.css'
 
+export function validate(email, password) {
+  const e = {}
+  if (!email.includes('@')) e.email = 'Please enter a valid email address.'
+  if (password.length < 6) e.password = 'Password must be at least 6 characters.'
+  return e
+}
+
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -11,16 +18,9 @@ function Login() {
   const { setUser } = useAuth()
   const navigate = useNavigate()
 
-  function validate() {
-    const e = {}
-    if (!email.includes('@')) e.email = 'Please enter a valid email address.'
-    if (password.length < 6) e.password = 'Password must be at least 6 characters.'
-    return e
-  }
-
   function handleSubmit(event) {
     event.preventDefault()
-    const e = validate()
+    const e = validate(email, password)
     if (Object.keys(e).length > 0) {
       setErrors(e)
       return
